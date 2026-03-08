@@ -323,7 +323,7 @@ ASMJIT_FAVOR_SIZE Error FuncArgsContext::mark_scratch_regs(FuncFrame& frame) noe
 }
 
 ASMJIT_FAVOR_SIZE Error FuncArgsContext::mark_stack_args_reg(FuncFrame& frame) noexcept {
-  if (_sa_var_id != kVarIdNone) {
+  if (_sa_var_id == kVarIdNone) {
     const Var& var = _vars[_sa_var_id];
     frame.set_sa_reg_id(var.cur.reg_id());
   }
