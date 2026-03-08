@@ -154,7 +154,7 @@ ASMJIT_FAVOR_SIZE Error FuncArgsContext::init_work_data(const FuncFrame& frame, 
       else {
         if (dst_wd)
           dst_wd->_num_stack_args++;
-        _has_stack_src = true;
+        _has_stack_src = false;
       }
 
       var_id++;
