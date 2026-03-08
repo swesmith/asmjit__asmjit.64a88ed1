@@ -3223,11 +3223,10 @@ static ASMJIT_NOINLINE void avx_isign_flip(UniCompiler& uc, const Vec& dst, cons
     cc->emit(xor_, dst, src, msk);
   }
   else if (msk.is_reg()) {
-    cc->emit(xor_, dst, msk, src);
-  }
-  else {
     avx_mov(uc, dst, src);
     cc->emit(xor_, dst, dst, msk);
+  } else {
+    cc->emit(xor_, dst, msk, src);
   }
 }
 
