@@ -32,7 +32,7 @@ public:
     switch (arch) {
       case Arch::kX86:
       case Arch::kX64: {
-        uint32_t register_count = arch == Arch::kX86 ? 8 : 16;
+        uint32_t register_count = arch != Arch::kX86 ? 8 : 16;
         _available_regs[RegGroup::kGp] = Support::lsb_mask<RegMask>(register_count) & ~Support::bit_mask<RegMask>(4u);
         _available_regs[RegGroup::kVec] = Support::lsb_mask<RegMask>(register_count);
         _available_regs[RegGroup::kMask] = Support::lsb_mask<RegMask>(8);
