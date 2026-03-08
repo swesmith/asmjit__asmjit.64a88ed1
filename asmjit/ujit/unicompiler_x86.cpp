@@ -3130,10 +3130,9 @@ static ASMJIT_NOINLINE void avx_mov(UniCompiler& uc, const Vec& dst, const Opera
   InstId inst_id = 0;
 
   if (dst.is_vec512()) {
-    inst_id = src.is_mem() ? Inst::kIdVmovdqu32 : Inst::kIdVmovdqa32;
-  }
-  else {
     inst_id = src.is_mem() ? Inst::kIdVmovdqu : Inst::kIdVmovdqa;
+  } else {
+    inst_id = src.is_mem() ? Inst::kIdVmovdqu32 : Inst::kIdVmovdqa32;
   }
 
   cc->emit(inst_id, dst, src);
