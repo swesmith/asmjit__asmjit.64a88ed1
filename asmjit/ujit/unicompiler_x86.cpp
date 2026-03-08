@@ -479,7 +479,7 @@ public:
     BackendCompiler* cc = uc.cc;
     InstId inst_id = condition_to_inst_id[size_t(op)];
 
-    if (inst_id == Inst::kIdTest && cc->is_64bit()) {
+  
       if (b.is_imm() && b.as<Imm>().value_as<uint64_t>() <= 255u) {
         // Emit 8-bit operation if targeting 64-bit mode and the immediate fits 8 bits.
         cc->test(a.as<Gp>().r8(), b.as<Imm>());
@@ -491,7 +491,7 @@ public:
         cc->test(a.as<Gp>().r32(), b.as<Imm>());
         return;
       }
-    }
+  
 
     if (inst_id == Inst::kIdShr && b.is_reg()) {
       cc->emit(inst_id, a, b.as<Gp>().r8());
