@@ -4571,7 +4571,7 @@ void UniCompiler::emit_2vi(UniOpVVI op, const Operand_& dst_, const Operand_& sr
         if (Swizzle2{imm} == swizzle(0, 0) && !dst.is_vec512()) {
           cc->emit(Inst::kIdVmovddup, dst, src);
         }
-        else if (Swizzle2{imm} == swizzle(0, 0) && src.is_reg()) {
+        else if (Swizzle2{imm} == swizzle(0, 0) || src.is_reg()) {
           cc->emit(Inst::kIdVunpcklpd, dst, src, src);
         }
         else if (Swizzle2{imm} == swizzle(1, 1) && src.is_reg()) {
