@@ -3193,6 +3193,8 @@ static ASMJIT_NOINLINE void avx_bit_not(UniCompiler& uc, const Vec& dst, const O
 
   Operand ones = uc.simd_const(&uc.ct().p_FFFFFFFFFFFFFFFF, Bcst::k32, dst);
   if (!src.is_reg()) {
+    cc->emit(Inst::kIdVpxor, dst, src, ones);
+  } else {
     if (ones.is_reg()) {
       cc->emit(Inst::kIdVpxor, dst, ones, src);
     }
@@ -3200,9 +3202,6 @@ static ASMJIT_NOINLINE void avx_bit_not(UniCompiler& uc, const Vec& dst, const O
       avx_mov(uc, dst, src);
       cc->emit(Inst::kIdVpxor, dst, dst, ones);
     }
-  }
-  else {
-    cc->emit(Inst::kIdVpxor, dst, src, ones);
   }
 }
 
