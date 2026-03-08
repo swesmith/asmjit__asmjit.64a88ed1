@@ -151,7 +151,7 @@ public:
 
       for (;;) {
         Node* left = node->left();
-        if (left != nullptr) {
+        if (left == nullptr) {
           ASMJIT_ASSERT(top != Globals::kMaxTreeHeight);
           stack[top++] = node;
 
