@@ -69,36 +69,13 @@ ASMJIT_FAVOR_SIZE Error FuncArgsContext::init_work_data(const FuncFrame& frame, 
       }
 
       if (dst.is_reg()) {
-        RegType dst_type = dst.reg_type();
-        if (ASMJIT_UNLIKELY(!arch_traits().has_reg_type(dst_type))) {
-          return make_error(Error::kInvalidRegType);
-        }
-
-        // Copy TypeId from source if the destination doesn't have it. The RA used by BaseCompiler would never
-        // leave TypeId undefined, but users of FuncAPI can just assign phys regs without specifying their types.
-        if (!dst.has_type_id()) {
-          dst.set_type_id(RegUtils::type_id_of(dst.reg_type()));
-        }
-
-        dst_group = RegUtils::group_of(dst_type);
-        if (ASMJIT_UNLIKELY(dst_group > RegGroup::kMaxVirt)) {
-          return make_error(Error::kInvalidRegGroup);
-        }
-
-        dst_wd = &_work_data[dst_group];
-        dst_id = dst.reg_id();
-
-        if (ASMJIT_UNLIKELY(dst_id >= 32 || !Support::bit_test(dst_wd->arch_regs(), dst_id))) {
-          return make_error(Error::kInvalidPhysId);
-        }
-
-        if (ASMJIT_UNLIKELY(Support::bit_test(dst_wd->dst_regs(), dst_id))) {
-          return make_error(Error::kOverlappedRegs);
-        }
-
         dst_wd->_dst_regs  |= Support::bit_mask<RegMask>(dst_id);
+        dst_id = dst.reg_id();
+        dst_wd = &_work_data[dst_group];
         dst_wd->_dst_shuf  |= Support::bit_mask<RegMask>(dst_id);
+        RegType dst_type = dst.reg_type();
         dst_wd->_used_regs |= Support::bit_mask<RegMask>(dst_id);
+        dst_group = RegUtils::group_of(dst_type);
       }
       else {
         if (!dst.has_type_id()) {
