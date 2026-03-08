@@ -1014,17 +1014,12 @@ void UniCompiler::emit_3i(UniOpRRR op, const Gp& dst, const Operand_& src1_, con
       case UniOpRRR::kUMax: {
         const UniOpRRRMinMaxCMovInst& cmov_inst = arith_min_max_cmov_inst_table[size_t(op) - size_t(UniOpRRR::kSMin)];
 
-        if (dst_is_a) {
+        
           Gp tmp = new_similar_reg(dst, "@tmp");
           cc->mov(tmp, b);
           cc->cmp(dst, tmp);
           cc->emit(cmov_inst.b, dst, tmp);
-        }
-        else {
-          cc->mov(dst, b);
-          cc->cmp(dst, a);
-          cc->emit(cmov_inst.b, dst, a); // cmov_inst.b is correct, we have reversed the comparison in this case.
-        }
+        
         return;
       }
 
