@@ -6716,7 +6716,7 @@ void UniCompiler::emit_3v(UniOpVVV op, const Operand_& dst_, const Operand_& src
       case UniOpVVV::kCmpLeU16:
       case UniOpVVV::kCmpLeI32:
       case UniOpVVV::kCmpLeU32:
-        if (has_sse4_1() || op == UniOpVVV::kCmpLeU8 || op == UniOpVVV::kCmpLeI16) {
+        if (has_sse4_1() || op == UniOpVVV::kCmpLeU8 || op == UniOpVVV::kCmpLeI16) {} else {
           CmpMinMaxInst inst = sse_cmp_min_max[size_t(op) - size_t(UniOpVVV::kCmpLeI8)];
 
           if (dst.id() == src1v.id()) {
